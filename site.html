@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Minecraft — Новогодняя зима!</title>
+    <!-- Пиксельный шрифт в стиле Minecraft -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* ================= ОБЩАЯ ТЕМА ================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            /* Главный шрифт страницы — пиксельный! Если нет интернета, включится запасной */
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            color: #2d2d3d;
+            background: linear-gradient(#5a7fb5 0%, #8fb3d9 45%, #e8f1fa 80%, #ffffff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            /* Пиксельные шрифты нельзя размывать — отключаем сглаживание */
+            image-rendering: pixelated;
+            -webkit-font-smoothing: none;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        p {
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        /* ================= СНЕГОПАД ================= */
+        .snow {
+            position: absolute;
+            top: -15px;
+            width: 10px;
+            height: 10px;
+            background: #ffffff;
+            border: 1px solid #d6e6f5;
+            opacity: 0.9;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        .snow.n1 { left: 5%;  animation-duration: 8s; }
+        .snow.n2 { left: 18%; animation-duration: 12s; animation-delay: 2s; }
+        .snow.n3 { left: 30%; animation-duration: 7s;  animation-delay: 4s; }
+        .snow.n4 { left: 43%; animation-duration: 10s; animation-delay: 1s; }
+        .snow.n5 { left: 56%; animation-duration: 9s;  animation-delay: 5s; }
+        .snow.n6 { left: 68%; animation-duration: 11s; animation-delay: 3s; }
+        .snow.n7 { left: 80%; animation-duration: 8s;  animation-delay: 6s; }
+        .snow.n8 { left: 90%; animation-duration: 13s; animation-delay: 2s; }
+        .snow.n9 { left: 50%; animation-duration: 6s;  animation-delay: 7s; }
+
+        @keyframes fall {
+            from { top: -15px; transform: rotate(0deg) translateX(0); }
+            50%  { transform: rotate(180deg) translateX(30px); }
+            to   { top: 108vh; transform: rotate(360deg) translateX(0); }
+        }
+
+        /* ================= СУГРОБЫ ================= */
+        .snowdrift {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: #f4f9ff;
+            border-top: 4px solid #d6e6f5;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .snowdrift::before {
+            content: "";
+            position: absolute;
+            top: -30px;
+            left: 10%;
+            width: 220px;
+            height: 40px;
+            background: #f4f9ff;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .snowdrift::after {
+            content: "";
+            position: absolute;
+            top: -24px;
+            right: 15%;
+            width: 300px;
+            height: 34px;
+            background: #f4f9ff;
+            border-radius: 50% 50% 0 0;
+        }
+
+        /* ================= ШАПКА ================= */
+        header {
+            background: linear-gradient(#0b1530 0%, #1c3a6e 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 60px 20px 60px;
+            position: relative;
+            overflow: hidden;
+            z-index: 3;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            opacity: 0.7;
+            animation: twinkle 2.5s infinite;
+        }
+
+        .star.s1 { top: 20%; left: 12%; }
+        .star.s2 { top: 35%; left: 25%; animation-delay: 0.4s; }
+        .star.s3 { top: 15%; left: 45%; animation-delay: 0.8s; }
+        .star.s4 { top: 40%; left: 65%; animation-delay: 1.2s; }
+        .star.s5 { top: 22%; left: 82%; animation-delay: 1.6s; }
+        .star.s6 { top: 50%; left: 90%; animation-delay: 2s; }
+        .star.s7 { top: 60%; left: 5%;  animation-delay: 0.6s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50%      { opacity: 1;   transform: scale(1.4); }
+        }
+
+        .aurora {
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 120px;
+            background: linear-gradient(90deg, transparent, #4AEDD9 20%, #a78bfa 45%, #67e8f9 70%, transparent);
+            opacity: 0.25;
+            filter: blur(18px);
+            animation: auroraMove 9s ease-in-out infinite;
+        }
+
+        @keyframes auroraMove {
+            0%, 100% { transform: translateX(-8%) skewX(-8deg); opacity: 0.2; }
+            50%      { transform: translateX(8%)  skewX(8deg);  opacity: 0.4; }
+        }
+
+        .moon {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            width: 55px;
+            height: 55px;
+            background: radial-gradient(circle at 35% 35%, #fdfcf3, #d8d6a8);
+            border: 3px solid #c9c78e;
+            box-shadow: 0 0 30px rgba(245, 243, 206, 0.5);
+        }
+
+        /* Шапка Деда Мороза на заголовке */
+        .santa-hat {
+            position: absolute;
+            top: 44px;
+            left: 50%;
+            margin-left: -155px;
+            width: 310px;
+            height: 55px;
+            z-index: 5;
+            pointer-events: none;
+            animation: hatBounce 2.5s ease-in-out infinite;
+        }
+
+        @keyframes hatBounce {
+            0%, 100% { transform: rotate(-6deg); }
+            50%      { transform: rotate(4deg); }
+        }
+
+        .santa-hat::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 16px;
+            background: #ffffff;
+            border: 3px solid #d9d9d9;
+        }
+
+        .santa-hat::after {
+            content: "";
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            margin-left: -90px;
+            width: 180px;
+            height: 70px;
+            background: #d32f2f;
+            border-radius: 100px 100px 0 0;
+        }
+
+        .santa-pom {
+            position: absolute;
+            bottom: -8px;
+            left: -22px;
+            width: 26px;
+            height: 26px;
+            background: #ffffff;
+            border: 3px solid #d9d9d9;
+            border-radius: 50%;
+        }
+
+        header h1 {
+            /* Как название игры на титульном экране */
+            font-size: 40px;
+            line-height: 1.4;
+            margin: 36px 0 0;
+            color: #a5e077;
+            /* Жёлтая подсветка, как у надписи «Splash text» в игре */
+            text-shadow: 4px 4px 0 #1E3D12;
+            animation: floatText 4s ease-in-out infinite;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-8px); }
+        }
+
+        header p {
+            color: #cfe3fa;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: -18px;
+            left: 0;
+            width: 100%;
+            height: 36px;
+            background:
+                radial-gradient(circle at 8% 100%, #f4f9ff 42px, transparent 43px),
+                radial-gradient(circle at 25% 100%, #f4f9ff 55px, transparent 56px),
+                radial-gradient(circle at 45% 100%, #f4f9ff 48px, transparent 49px),
+                radial-gradient(circle at 65% 100%, #f4f9ff 60px, transparent 61px),
+                radial-gradient(circle at 85% 100%, #f4f9ff 44px, transparent 45px);
+            z-index: 4;
+        }
+
+        /* ================= ГИРЛЯНДА ================= */
+        .garland {
+            background: #2a1c11;
+            padding: 14px 10px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .bulb {
+            display: inline-block;
+            width: 14px;
+            height: 20px;
+            margin: 0 7px;
+            border: 2px solid rgba(0,0,0,0.4);
+            border-radius: 6px 6px 3px 3px;
+            animation: bulbBlink 1.2s infinite;
+        }
+
+        .bulb.r { background: #ff5252; }
+        .bulb.y { background: #ffd740; animation-delay: 0.2s; }
+        .bulb.g { background: #69f0ae; animation-delay: 0.4s; }
+        .bulb.b { background: #40c4ff; animation-delay: 0.6s; }
+        .bulb.p { background: #ea80fc; animation-delay: 0.8s; }
+
+        @keyframes bulbBlink {
+            0%, 100% { opacity: 1;    box-shadow: 0 0 12px 3px currentColor; }
+            50%      { opacity: 0.35; box-shadow: none; }
+        }
+
+        /* ================= МЕНЮ — КНОПКИ ИЗ ИГРЫ ================= */
+        nav {
+            background: linear-gradient(#3E2A1B, #2a1c11);
+            padding: 16px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            /* Кнопка в стиле игры: серый камень, светлые грани сверху/слева, тёмные снизу/справа */
+            background: linear-gradient(#9a9a9a 0%, #6e6e6e 100%);
+            border-top: 3px solid #c8c8c8;
+            border-left: 3px solid #c8c8c8;
+            border-right: 3px solid #3d3d3d;
+            border-bottom: 3px solid #3d3d3d;
+            /* Тень текста, как у кнопок Minecraft */
+            text-shadow: 2px 2px 0 #3a3a3a;
+            padding: 14px 18px;
+            margin: 4px;
+            display: inline-block;
+            transition: transform 0.15s, filter 0.15s;
+        }
+
+        nav a:hover {
+            /* Наведение — как в игре: кнопка синеет и обводится */
+            background: linear-gradient(#7a9cc9, #4a6fa5);
+            outline: 3px solid #ffffff;
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* ================= ПАНЕЛИ ================= */
+        .panel {
+            background: linear-gradient(#ffffff, #eef6fd);
+            border: 4px solid #7fa8cc;
+            box-shadow: 8px 8px 0 rgba(63, 94, 124, 0.3);
+            padding: 24px;
+            margin: 30px 0;
+            position: relative;
+            animation: slideIn 0.7s ease-out both;
+        }
+
+        .panel:nth-of-type(2) { animation-delay: 0.1s; }
+        .panel:nth-of-type(3) { animation-delay: 0.2s; }
+        .panel:nth-of-type(4) { animation-delay: 0.3s; }
+        .panel:nth-of-type(5) { animation-delay: 0.4s; }
+        .panel:nth-of-type(6) { animation-delay: 0.5s; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Заголовки — с тенью и «плашкой», как названия вкладок достижений */
+        h2 {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(#1e88e5, #0d47a1);
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 0 0 16px 0;
+            border-top: 3px solid #64b5f6;
+            border-left: 3px solid #64b5f6;
+            border-right: 3px solid #0a2f66;
+            border-bottom: 3px solid #0a2f66;
+            text-shadow: 2px 2px 0 #083059;
+        }
+
+        /* ================= БЛОКИ РЕСУРСОВ ================= */
+        .blocks-row {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .block {
+            width: 72px;
+            height: 72px;
+            display: inline-block;
+            border: 3px solid #1a1a1a;
+            margin: 8px;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+            animation: hoverBlock 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .block:nth-child(2) { animation-delay: 0.3s; }
+        .block:nth-child(3) { animation-delay: 0.6s; }
+        .block:nth-child(4) { animation-delay: 0.9s; }
+        .block:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes hoverBlock {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50%      { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        .snow-block {
+            background: radial-gradient(circle at 30% 30%, #ffffff, #cfe3f5);
+            border-color: #8fb3d9;
+        }
+
+        .ice {
+            background: linear-gradient(135deg, #aee3f7 0 40%, #7fd0ee 40% 100%);
+            border-color: #4a90b8;
+        }
+
+        .spruce-log {
+            background: repeating-linear-gradient(90deg, #5d4037 0 14px, #4e342e 14px 28px);
+        }
+
+        .diamond {
+            background: linear-gradient(135deg, #4AEDD9 0 40%, #2AB5A5 40% 100%);
+            animation: hoverBlock 3s ease-in-out infinite, sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { filter: brightness(1); }
+            50%      { filter: brightness(1.5); }
+        }
+
+        .tnt {
+            background: repeating-linear-gradient(#e53935 0 10px, #ffffff 10px 22px);
+        }
+
+        .gift-block {
+            background: linear-gradient(135deg, #e53935 50%, #b71c1c 50%);
+        }
+
+        .gift-block::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            margin-left: -7px;
+            width: 14px;
+            height: 100%;
+            background: #ffd740;
+        }
+
+        .block-name {
+            font-size: 10px;
+            color: #3a5a7a;
+            display: inline-block;
+            margin: 0 12px;
+            text-align: center;
+            width: 90px;
+            line-height: 1.6;
+        }
+
+        /* ================= ЁЛКА ================= */
+        .tree-zone {
+            text-align: center;
+            padding: 10px 0 0;
+        }
+
+        .tree {
+            display: inline-block;
+            text-align: center;
+            animation: treeGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes treeGlow {
+            0%, 100% { filter: brightness(1); }
+            50%      { filter: brightness(1.12); }
+        }
+
+        .tier {
+            margin: 0 auto;
+            background: repeating-linear-gradient(90deg, #2e7d32 0 18px, #1E5C1B 18px 36px);
+            border: 3px solid #14400f;
+        }
+
+        .tier.t1 { width: 60px;  height: 40px; }
+        .tier.t2 { width: 110px; height: 44px; }
+        .tier.t3 { width: 160px; height: 48px; }
+
+        .tree-star {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 8px;
+            background: #ffd740;
+            border: 3px solid #b38000;
+            box-shadow: 0 0 22px 8px rgba(255, 215, 64, 0.65);
+            animation: starPulse 1.6s infinite;
+        }
+
+        .trunk {
+            width: 40px;
+            height: 36px;
+            margin: 0 auto;
+            background: repeating-linear-gradient(90deg, #8B5A2B 0 12px, #6e4620 12px 24px);
+            border: 3px solid #3E2A1B;
+        }
+
+        .ornament {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #5b2a00;
+            margin: 4px 6px;
+            animation: bulbBlink 1.4s infinite;
+        }
+
+        .ornament.o1 { background: #ff5252; }
+        .ornament.o2 { background: #40c4ff; animation-delay: 0.3s; }
+        .ornament.o3 { background: #ffd740; animation-delay: 0.6s; }
+
+        /* ================= ПОДАРКИ ================= */
+        .gifts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .gift {
+            width: 90px;
+            height: 90px;
+            position: relative;
+            border: 3px solid #1a1a1a;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.25s;
+            animation: giftWiggle 3s ease-in-out infinite;
+        }
+
+        .gift:hover {
+            transform: translateY(-10px) rotate(-3deg) scale(1.08);
+        }
+
+        .gift::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            margin-left: -9px;
+            width: 18px;
+            height: 100%;
+            background: inherit;
+            filter: brightness(1.35);
+            border-left: 3px solid rgba(0,0,0,0.3);
+            border-right: 3px solid rgba(0,0,0,0.3);
+        }
+
+        .gift::after {
+            content: "•‿•";
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #333;
+            background: inherit;
+            width: 40px;
+            text-align: center;
+            border: 3px solid #1a1a1a;
+            line-height: 1.4;
+        }
+
+        .gift.g1 { background: #e53935; animation-delay: 0s; }
+        .gift.g2 { background: #1e88e5; animation-delay: 0.5s; }
+        .gift.g3 { background: #43a047; animation-delay: 1s; }
+        .gift.g4 { background: #8e24aa; animation-delay: 1.5s; }
+
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25%      { transform: rotate(-2deg); }
+            75%      { transform: rotate(2deg); }
+        }
+
+        /* ================= СНЕГОВИК ================= */
+        .snowman-zone {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 25px;
+        }
+
+        .snowman {
+            text-align: center;
+            animation: snowmanFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes snowmanFloat {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+
+        .sm-head {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto;
+            background: radial-gradient(circle at 35% 30%, #ffffff, #dfeaf5);
+            border: 3px solid #9db8cf;
+            position: relative;
+        }
+
+        .sm-head::before,
+        .sm-head::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #222;
+            top: 16px;
+        }
+
+        .sm-head::before { left: 12px; }
+        .sm-head::after  { right: 12px; }
+
+        .sm-nose {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            margin-left: -4px;
+            width: 8px;
+            height: 14px;
+            background: #ff9800;
+            border: 1px solid #b35b00;
+        }
+
+        .sm-body {
+            width: 76px;
+            height: 64px;
+            margin: -4px auto 0;
+            background: radial-gradient(circle at 35% 30%, #ffffff, #dfeaf5);
+            border: 3px solid #9db8cf;
+        }
+
+        .sm-bucket {
+            width: 30px;
+            height: 20px;
+            margin: 0 auto -24px;
+            background: linear-gradient(#607d8b, #455a64);
+            border: 3px solid #263238;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sm-scarf {
+            width: 58px;
+            height: 12px;
+            margin: -4px auto 0;
+            background: #e53935;
+            border: 2px solid #a02020;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sm-scarf::after {
+            content: "";
+            position: absolute;
+            right: 6px;
+            top: 10px;
+            width: 14px;
+            height: 22px;
+            background: #e53935;
+            border: 2px solid #a02020;
+            transform: rotate(8deg);
+        }
+
+        /* ================= ТАБЛИЦА ================= */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        th {
+            background: linear-gradient(#1e88e5, #0d47a1);
+            color: #ffffff;
+            border: 3px solid #0a2f66;
+            padding: 12px 10px;
+            text-shadow: 2px 2px 0 #083059;
+        }
+
+        td {
+            background-color: #ffffff;
+            border: 3px solid #7fa8cc;
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        tr:hover td {
+            background-color: #e8f4ff;
+        }
+
+        /* ================= КРИПЕР ================= */
+        .creeper-zone {
+            text-align: center;
+            padding: 25px 0 15px;
+        }
+
+        .creeper-wrap {
+            display: inline-block;
+            position: relative;
+        }
+
+        .creeper {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(#9fd6a2 0 50%, #8bc98f 50% 100%);
+            border: 4px solid #5a7f5c;
+            position: relative;
+            animation: sssss 3s ease-in-out infinite;
+        }
+
+        @keyframes sssss {
+            0%, 96% { transform: scale(1); }
+            97%     { transform: scale(1.05); }
+            98%     { transform: scale(1); }
+            99%     { transform: scale(1.07); }
+        }
+
+        .creeper::before,
+        .creeper::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: #1a1a1a;
+            top: 18px;
+            animation: blink 5s infinite;
+        }
+
+        .creeper::before { left: 16px; }
+        .creeper::after  { right: 16px; }
+
+        @keyframes blink {
+            0%, 90%, 100% { opacity: 1; }
+            92%, 96%      { opacity: 0.1; }
+        }
+
+        .creeper-mouth {
+            position: absolute;
+            width: 22px;
+            height: 34px;
+            background-color: #1a1a1a;
+            top: 46px;
+            left: 50%;
+            margin-left: -11px;
+        }
+
+        .creeper-mouth::before,
+        .creeper-mouth::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 16px;
+            background-color: #1a1a1a;
+            top: 20px;
+        }
+
+        .creeper-mouth::before { left: -14px; }
+        .creeper-mouth::after  { right: -14px; }
+
+        .mini-santa {
+            position: absolute;
+            top: -34px;
+            left: 14px;
+            width: 72px;
+            height: 40px;
+            z-index: 2;
+            animation: hatBounce 2.5s ease-in-out infinite;
+        }
+
+        .mini-santa::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: #ffffff;
+            border: 2px solid #d9d9d9;
+        }
+
+        .mini-santa::after {
+            content: "";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            margin-left: -32px;
+            width: 64px;
+            height: 42px;
+            background: #d32f2f;
+            border-radius: 60px 60px 0 0;
+        }
+
+        .mini-pom {
+            position: absolute;
+            top: -8px;
+            right: -4px;
+            width: 18px;
+            height: 18px;
+            background: #ffffff;
+            border: 2px solid #d9d9d9;
+            border-radius: 50%;
+        }
+
+        .torch-zone {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 30px;
+            text-align: center;
+            font-size: 10px;
+            line-height: 1.8;
+            color: #5a7a9a;
+        }
+
+        .torch {
+            width: 10px;
+            height: 34px;
+            background: linear-gradient(#8B5A2B 60%, #5C4033 60%);
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .torch::before {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            top: -13px;
+            left: -2px;
+            background-color: #ffb300;
+            animation: flicker 0.8s infinite;
+            box-shadow: 0 0 18px 6px rgba(255, 170, 0, 0.55);
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1;    transform: scale(1); }
+            50%      { opacity: 0.65; transform: scale(1.15); }
+        }
+
+        /* ================= БИОМЫ ================= */
+        .biomes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .biome {
+            flex: 1 1 45%;
+            border: 4px solid #4a6f96;
+            min-height: 150px;
+            padding: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 5px 5px 0 rgba(63, 94, 124, 0.25);
+            transition: transform 0.25s;
+        }
+
+        .biome:hover {
+            transform: translateY(-6px) rotate(-0.5deg);
+        }
+
+        .biome b {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        .biome p {
+            font-size: 10px;
+            line-height: 1.9;
+            color: #1a2a3a;
+        }
+
+        .biome.tundra {
+            background: linear-gradient(#dfeefc 0 45%, #c6dff2 45% 100%);
+        }
+
+        .biome.ice-spikes {
+            background: linear-gradient(#bfe4f5 0 40%, #9cd0ea 40% 100%);
+        }
+
+        .biome.ice-spikes::after {
+            content: "";
+            position: absolute;
+            right: 16px;
+            bottom: 0;
+            width: 26px;
+            height: 52px;
+            background: linear-gradient(#e3f6ff, #8fd0ee);
+            border: 2px solid #4a90b8;
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        }
+
+        .biome.taiga {
+            background: linear-gradient(#cfe3f5 0 35%, #5d9c7a 35% 100%);
+        }
+
+        .biome.taiga::after {
+            content: "";
+            position: absolute;
+            right: 22px;
+            bottom: 8px;
+            width: 26px;
+            height: 44px;
+            background:
+                linear-gradient(to bottom right, transparent 49%, #1E5C1B 50%) 0 0 / 13px 15px no-repeat,
+                linear-gradient(to bottom left, transparent 49%, #1E5C1B 50%) 100% 0 / 13px 15px no-repeat,
+                linear-gradient(to bottom right, transparent 49%, #2e7d32 50%) 0 15px / 13px 15px no-repeat,
+                linear-gradient(to bottom left, transparent 49%, #2e7d32 50%) 100% 15px / 13px 15px no-repeat,
+                #14400f 0 30px / 100% 14px no-repeat;
+        }
+
+        .biome.frozen-river {
+            background: linear-gradient(#a8d8f0 0 55%, #7fc4e8 55% 100%);
+        }
+
+        /* ================= ДОСТИЖЕНИЯ ================= */
+        .achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .achi {
+            flex: 1 1 30%;
+            background: #fff8f0;
+            border: 3px solid #d32f2f;
+            padding: 14px 12px 12px;
+            font-size: 10px;
+            line-height: 1.9;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .achi::before {
+            content: "❄";
+            position: absolute;
+            top: -14px;
+            left: -10px;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            background: #40c4ff;
+            border: 3px solid #0288d1;
+            color: #fff;
+            font-size: 15px;
+            animation: starPulse 2s infinite;
+        }
+
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.15); }
+        }
+
+        .achi b {
+            color: #1E4d80;
+        }
+
+        /* ================= ДЕНЬ/НОЧЬ ================= */
+        .sky-switch {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .sky-switch button {
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            font-size: 11px;
+            padding: 14px 20px;
+            margin: 5px;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(#9a9a9a, #6e6e6e);
+            border-top: 3px solid #c8c8c8;
+            border-left: 3px solid #c8c8c8;
+            border-right: 3px solid #3d3d3d;
+            border-bottom: 3px solid #3d3d3d;
+            text-shadow: 2px 2px 0 #3a3a3a;
+        }
+
+        .sky-switch button:hover {
+            background: linear-gradient(#7a9cc9, #4a6fa5);
+            outline: 3px solid #ffffff;
+        }
+
+        body.night {
+            background: linear-gradient(#0b1530 0%, #14284d 55%, #1a3a55 100%);
+            color: #e8f0fa;
+        }
+
+        body.night .panel {
+            background: linear-gradient(#233047, #1c2740);
+            border-color: #0f1a2e;
+            color: #e8f0fa;
+        }
+
+        body.night h2 {
+            background: linear-gradient(#0d47a1, #08245c);
+        }
+
+        body.night .block-name,
+        body.night td {
+            color: #e8f0fa;
+        }
+
+        body.night td {
+            background: #2b3a55;
+        }
+
+        body.night .biome {
+            border-color: #0f1a2e;
+        }
+
+        body.night .biome p {
+            color: #cfe3fa;
+        }
+
+        body.night .achi {
+            background: #2b3a55;
+        }
+
+        body.night .tip {
+            background: #2b3a55;
+        }
+
+        /* Зомби вылезает только ночью */
+        .zombie {
+            display: none;
+            width: 70px;
+            height: 70px;
+            margin: 10px auto 0;
+            background: linear-gradient(#4a7c59 0 45%, #3a6347 45% 100%);
+            border: 3px solid #1a1a1a;
+            position: relative;
+            animation: zombieWalk 1.5s infinite;
+        }
+
+        body.night .zombie {
+            display: inline-block;
+        }
+
+        .zombie::before,
+        .zombie::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #000;
+            top: 14px;
+        }
+
+        .zombie::before { left: 12px; }
+        .zombie::after  { right: 12px; }
+
+        @keyframes zombieWalk {
+            0%, 100% { transform: rotate(-4deg) translateY(0); }
+            50%      { transform: rotate(4deg) translateY(-4px); }
+        }
+
+        /* ================= СОВЕТЫ ================= */
+        .tips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .tip {
+            flex: 1 1 44%;
+            background: #f0faff;
+            border: 3px solid #4fc3f7;
+            padding: 14px;
+            font-size: 10px;
+            line-height: 1.9;
+            box-shadow: 4px 4px 0 rgba(63, 94, 124, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .tip:hover {
+            transform: scale(1.03);
+        }
+
+        .tip b {
+            color: #1E4d80;
+        }
+
+        footer {
+            background: linear-gradient(#2a1c11, #1a120a);
+            color: #e8d5b5;
+            text-align: center;
+            padding: 20px;
+            font-size: 10px;
+            line-height: 2;
+            border-top: 5px solid #d32f2f;
+            position: relative;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+    <div class="snow n1"></div>
+    <div class="snow n2"></div>
+    <div class="snow n3"></div>
+    <div class="snow n4"></div>
+    <div class="snow n5"></div>
+    <div class="snow n6"></div>
+    <div class="snow n7"></div>
+    <div class="snow n8"></div>
+    <div class="snow n9"></div>
+    <div class="snowdrift"></div>
+
+    <header>
+        <div class="aurora"></div>
+        <div class="star s1"></div>
+        <div class="star s2"></div>
+        <div class="star s3"></div>
+        <div class="star s4"></div>
+        <div class="star s5"></div>
+        <div class="star s6"></div>
+        <div class="star s7"></div>
+        <div class="moon"></div>
+        <div class="santa-hat"><div class="santa-pom"></div></div>
+        <h1>MINECRAFT</h1>
+        <p>~ Снежный мир, который ты строишь сам ~</p>
+    </header>
+
+    <div class="garland">
+        <span class="bulb r"></span><span class="bulb y"></span><span class="bulb g"></span><span class="bulb b"></span><span class="bulb p"></span>
+        <span class="bulb g"></span><span class="bulb r"></span><span class="bulb b"></span><span class="bulb y"></span><span class="bulb p"></span>
+        <span class="bulb b"></span><span class="bulb g"></span><span class="bulb r"></span><span class="bulb y"></span><span class="bulb p"></span>
+        <span class="bulb y"></span><span class="bulb b"></span><span class="bulb g"></span><span class="bulb r"></span><span class="bulb p"></span>
+    </div>
+
+    <nav>
+        <a href="#about">Об игре</a>
+        <a href="#tree">Ёлка</a>
+        <a href="#gifts">Подарки</a>
+        <a href="#mobs">Мобы</a>
+        <a href="#creeper">Крипер</a>
+        <a href="#biomes">Зимние биомы</a>
+        <a href="#tips">Советы</a>
+    </nav>
+
+    <main>
+        <div class="sky-switch">
+            <button onclick="document.body.classList.remove('night')">День</button>
+            <button onclick="document.body.classList.add('night')">Ночь с сиянием</button>
+        </div>
+
+        <div class="panel">
+            <h2 id="about">Об игре</h2>
+            <p>Minecraft — это песочница, где весь мир состоит из кубиков. Копай, строй, исследуй пещеры и переживи зимнюю ночь, когда выходят монстры!</p>
+            <div class="blocks-row">
+                <div>
+                    <div class="block snow-block"></div>
+                    <div class="block ice"></div>
+                    <div class="block spruce-log"></div>
+                    <div class="block diamond"></div>
+                    <div class="block tnt"></div>
+                    <div class="block gift-block"></div>
+                </div>
+                <div>
+                    <span class="block-name">Снег</span>
+                    <span class="block-name">Лёд</span>
+                    <span class="block-name">Ель</span>
+                    <span class="block-name">Алмазы!</span>
+                    <span class="block-name">Не тыкай</span>
+                    <span class="block-name">Подарок</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 id="tree">Новогодняя ёлка</h2>
+            <div class="tree-zone">
+                <div class="tree">
+                    <div class="tree-star"></div>
+                    <div class="tier t1">
+                        <span class="ornament o1"></span>
+                    </div>
+                    <div class="tier t2">
+                        <span class="ornament o2"></span><span class="ornament o3"></span>
+                    </div>
+                    <div class="tier t3">
+                        <span class="ornament o3"></span><span class="ornament o1"></span><span class="ornament o2"></span>
+                    </div>
+                    <div class="trunk"></div>
+                </div>
+                <div class="snowman-zone">
+                    <div class="snowman">
+                        <div class="sm-bucket"></div>
+                        <div class="sm-head">
+                            <div class="sm-nose"></div>
+                        </div>
+                        <div class="sm-scarf"></div>
+                        <div class="sm-body"></div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align:center;">Ёлка собрана из блоков ели и светится, а снеговик с морковкой и ведром на голове стоит рядом!</p>
+        </div>
+
+        <div class="panel">
+            <h2 id="gifts">Подарки под ёлкой</h2>
+            <div class="gifts">
+                <div class="gift g1"></div>
+                <div class="gift g2"></div>
+                <div class="gift g3"></div>
+                <div class="gift g4"></div>
+            </div>
+            <p style="text-align:center;">Наведи мышь на подарок — он подпрыгнет! Говорят, внутри алмазная кирка... или уголь. Как повезёт.</p>
+        </div>
+
+        <div class="panel">
+            <h2 id="mobs">Мобы</h2>
+            <table>
+                <tr>
+                    <th>Моб</th>
+                    <th>Враждебный?</th>
+                    <th>Особенность</th>
+                </tr>
+                <tr>
+                    <td>Крипер</td>
+                    <td>Да</td>
+                    <td>Взрывается рядом с игроком (но в Новый год добрее)</td>
+                </tr>
+                <tr>
+                    <td>Зомби</td>
+                    <td>Да</td>
+                    <td>Выходит ночью — не мёрзнет даже в тундре</td>
+                </tr>
+                <tr>
+                    <td>Снеговик</td>
+                    <td>Нет</td>
+                    <td>Строится из двух снежков и тыквы</td>
+                </tr>
+                <tr>
+                    <td>Белый медведь</td>
+                    <td>Смотря как вести себя</td>
+                    <td>Живёт в ледяных биомах, защищает медвежат</td>
+                </tr>
+                <tr>
+                    <td>Свинья</td>
+                    <td>Нет</td>
+                    <td>Можно покормить морковкой</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="panel">
+            <h2 id="creeper">Кто это под ёлкой? 🙂</h2>
+            <div class="creeper-zone">
+                <div class="creeper-wrap">
+                    <div class="creeper"><div class="mini-santa"><div class="mini-pom"></div></div><div class="creeper-mouth"></div></div>
+                </div>
+                <div class="torch-zone">
+                    <div class="torch"></div>
+                    Факел<br>согревает
+                </div>
+            </div>
+            <p style="text-align:center;">Правильно, крипер! Надел шапку Деда Мороза и ждёт подарков. Всё равно не подходи близко — привычки зима не меняет.</p>
+        </div>
+
+        <div class="panel">
+            <h2 id="biomes">Зимние биомы</h2>
+            <div class="biomes">
+                <div class="biome tundra">
+                    <b>Снежная тундра</b>
+                    <p>Белое поле до горизонта, кролики и снежные големы. Идеально для первого зимнего домика.</p>
+                </div>
+                <div class="biome ice-spikes">
+                    <b>Ледяные шипы</b>
+                    <p>Гигантские колонны льда до неба. Красиво, но ходить неудобно — скользко!</p>
+                </div>
+                <div class="biome taiga">
+                    <b>Тайга</b>
+                    <p>Еловый лес, волки и лисы. Самое место рубить дерево под Новый год.</p>
+                </div>
+                <div class="biome frozen-river">
+                    <b>Замёрзшая река</b>
+                    <p>По льду можно бежать как по катку. Только не провались — под льдом вода и рыба.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 id="ach">Зимние достижения</h2>
+            <div class="achievements">
+                <div class="achi"><b>Первый снег.</b> Наступить на снежный блок.</div>
+                <div class="achi"><b>Снеговик-защитник.</b> Построить снежного голема.</div>
+                <div class="achi"><b>Каток.</b> Проехать по льду на лодке.</div>
+                <div class="achi"><b>С подарком!</b> Обменяться подарком с жителем.</div>
+                <div class="achi"><b>Гирлянда.</b> Развесить 50 факелов на доме.</div>
+                <div class="achi"><b>Зимняя сказка.</b> Построить украшенную ёлку в полный рост.</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 id="tips">Советы новичку</h2>
+            <div class="tips">
+                <div class="tip"><b>Шаг 1.</b> Срубай ель — из неё получатся и верстак, и ёлка.</div>
+                <div class="tip"><b>Шаг 2.</b> Строй дом до заката: ночью в тундре холодно и неспокойно.</div>
+                <div class="tip"><b>Шаг 3.</b> Не копай блок под собой — а на льду и подавно можно уехать вниз.</div>
+                <div class="tip"><b>Шаг 4.</b> Лёд можно добыть топором с шёлковым касанием — прозрачные окна!</div>
+                <div class="tip"><b>Шаг 5.</b> Носи факелы: свет спасает от монстров и греет душу.</div>
+                <div class="tip"><b>Шаг 6.</b> Подарки жителям — лучший способ подружиться перед праздником.</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Фан-страница о Minecraft в новогодней теме. Не является официальным сайтом Mojang. С наступающим! ❄</p>
+    </footer>
+</body>
+</html>
